@@ -5,6 +5,10 @@ class Solution {
         HashSet<ArrayList<Integer>>set= new HashSet<>();
         for(int i=0;i<nums.length;i++)
         {
+            if(i>0 && nums[i]==nums[i-1])
+            {
+                continue;
+            }
             int j=i+1;
             int k=nums.length-1;
             while(j<k)
