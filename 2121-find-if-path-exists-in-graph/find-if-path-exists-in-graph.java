@@ -1,10 +1,6 @@
 class Solution {
     public boolean validPath(int n, int[][] edges, int source, int destination) {
-        if(edges.length < 1 && destination == 0)
-        {
-            return true;
-        }
-    if(source == 0 && destination == 0)
+    if(source == destination )
     {
         return true;
     }
@@ -25,11 +21,12 @@ class Solution {
         while (!q.isEmpty()) {
             int node = q.peek();
             q.remove();
+            if(node == destination)
+            {
+                return true;
+            }
             for (int neib : adj.get(node))
             {
-                if (visited[neib] && node == destination) {
-                    return true;
-                }
                 if (!visited[neib]) {
                     visited[neib]=true;
                     q.add(neib);
