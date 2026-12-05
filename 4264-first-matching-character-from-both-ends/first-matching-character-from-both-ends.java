@@ -1,9 +1,9 @@
 class Solution {
     public int firstMatchingIndex(String s) {
-        char arr[]=s.toCharArray();
-        for(int i=0;i<arr.length;i++)
+       int n = s.length();
+        for(int i=0;i<n;i++)
         {
-            if(arr[i] == arr[arr.length -i -1])
+            if(s.charAt(i)== s.charAt(n-i-1))
             {
                 return i;
             }
