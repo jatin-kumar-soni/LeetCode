@@ -5,7 +5,7 @@ class Solution {
         {
             return false;
         }   
-        return rev(x) == x ? true : false;
+        return rev(x) == x ;
 
         
     }
