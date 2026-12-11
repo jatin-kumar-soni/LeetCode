@@ -1,15 +1,10 @@
 class Solution {
     public boolean validPath(int n, int[][] edges, int source, int destination) {
-           if(source == destination)
-            {
-                return true;
-            }
         ArrayList<ArrayList<Integer>>adj=new ArrayList<>();
         for(int i=0;i<n;i++)
         {
             adj.add(new ArrayList<>());
         }
-        boolean visited[]=new boolean[n];
         for(int i=0;i<edges.length;i++)
         {
             int u=edges[i][0];
@@ -17,21 +12,27 @@ class Solution {
             adj.get(u).add(v);
             adj.get(v).add(u);
         }
-         dfs(adj,visited,source);
-         return visited[destination];
-    }
-    public void  dfs(ArrayList<ArrayList<Integer>>adj, boolean visited[],int node)
-    {
-        visited[node]=true;
-         
-        for(int neib : adj.get(node))
+        boolean visited[]=new boolean[n];
+        visited[source]=true;
+        Queue<Integer>q=new LinkedList<>();
+        q.add(source);
+        while(!q.isEmpty())
         {
-            if(!visited[neib])
+            int node=q.peek();
+            q.remove();
+            if(node == destination)
             {
-               dfs(adj,visited,neib);
-              
+                return true;
+            }
+            for(int neib:adj.get(node))
+            {
+                if(!visited[neib])
+                {
+                    visited[neib]=true;
+                    q.add(neib);
+                }
             }
         }
-       
+        return false;
     }
 }
