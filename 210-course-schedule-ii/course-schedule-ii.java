@@ -1,49 +1,39 @@
 class Solution {
     public int[] findOrder(int numCourses, int[][] prerequisites) {
-        ArrayList<ArrayList<Integer>>adj= new ArrayList<>();
-        for(int i=0;i<numCourses;i++)
-        {
+ArrayList<Integer>ans=new ArrayList<>();
+        ArrayList<ArrayList<Integer>> adj = new ArrayList<>();
+        for (int i = 0; i < numCourses; i++) {
             adj.add(new ArrayList<>());
         }
-        int inDegree[]=new int[numCourses];
-        for(int i=0;i<prerequisites.length;i++)
-        {
-            int u=prerequisites[i][0];
-            int v=prerequisites[i][1];
-            adj.get(v).add(u);
-            inDegree[u]++;
+        int indegree[] = new int[numCourses];
+        for (int i = 0; i < prerequisites.length; i++) {
+            int u = prerequisites[i][1];
+            int v = prerequisites[i][0];
+            indegree[v]++;
+            adj.get(u).add(v);
         }
-        Queue<Integer>q=new LinkedList<>();
-        for(int i=0;i<numCourses;i++)
-        {
-            if(inDegree[i]==0)
-            {
+        Queue<Integer> q = new LinkedList<>();
+        for (int i = 0; i < numCourses; i++) {
+            if (indegree[i] == 0) {
                 q.add(i);
             }
         }
-        ArrayList<Integer>result=new ArrayList<>();
-        while(!q.isEmpty())
-        {
-            int node=q.peek();
-            q.remove();
-            result.add(node);
+        while (!q.isEmpty()) {
+            int node = q.remove();
             numCourses--;
-            for(int neib:  adj.get(node)){
-                inDegree[neib]--;
-                if(inDegree[neib]==0)
-                {
-                   // inDegree[neib]=(neib+1)%2;
+           ans.add(node);
+            for (int neib : adj.get(node)) {
+                indegree[neib]--;
+                if (indegree[neib] == 0) {
                     q.add(neib);
                 }
             }
         }
-        int ans[]=new int[result.size()];
-        System.out.println(numCourses);
-    
-        for(int i=0;i<result.size();i++)
+        int result[]=new int[ans.size()];
+        for(int i=0;i<ans.size();i++)
         {
-            ans[i]=result.get(i);
+            result[i]=ans.get(i);
         }
-        return numCourses >0 ? new int[]{}: ans;
+        return numCourses == 0 ? result : new int[]{};
     }
 }
