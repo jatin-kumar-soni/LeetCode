@@ -1,46 +1,39 @@
 class Solution {
     public boolean canFinish(int numCourses, int[][] prerequisites) {
-
-        ArrayList<ArrayList<Integer>>adj = new ArrayList<>();
+        ArrayList<ArrayList<Integer>>adj=new ArrayList<>();
         for(int i=0;i<numCourses;i++)
         {
             adj.add(new ArrayList<>());
         }
-        int inDegree[]= new int[numCourses];
+        int indegree[]=new int[numCourses];
         for(int i=0;i<prerequisites.length;i++)
         {
-            int u=prerequisites[i][0];
-            int v=prerequisites[i][1];
-            adj.get(v).add(u);
-            inDegree[u]++;
+            int u=prerequisites[i][1];
+            int v=prerequisites[i][0];
+            indegree[v]++;
+            adj.get(u).add(v);
         }
         Queue<Integer>q=new LinkedList<>();
         for(int i=0;i<numCourses;i++)
         {
-            if(inDegree[i]==0)
+            if(indegree[i]==0)
             {
                 q.add(i);
             }
         }
-        int total=0;
         while(!q.isEmpty())
         {
-            int node=q.peek();
-                q.remove();
-                numCourses--;
-                for(int neib : adj.get(node))
+            int node=q.remove();
+            numCourses--;
+            for(int neib : adj.get(node))
+            {
+                indegree[neib]--;
+                if(indegree[neib ] == 0)
                 {
-                    inDegree[neib]--;
-                    if(inDegree[neib]==0)
-                    {
-                      //  inDegree[neib]=(neib+1)%2;
-                        q.add(neib);
-                    }
+                    q.add(neib);
                 }
-            
+            }
         }
-        
-        System.out.println(numCourses);
-        return numCourses == 0 ? true : false;
+        return numCourses==0;
     }
 }
