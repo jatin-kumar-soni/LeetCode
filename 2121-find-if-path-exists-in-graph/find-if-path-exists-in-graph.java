@@ -37,10 +37,10 @@ class Solution {
         }
         for(int neib : adj.get(node))
         {
-            // if(neib == node)
-            // {
-            //     continue;
-            // }
+            if(neib == node)
+            {
+                continue;
+            }
             if(!visited[neib])
             {
                 dfs(adj,visited,neib,destination);
