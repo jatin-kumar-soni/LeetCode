@@ -28,7 +28,7 @@ class Solution {
             }
             int d=gap/2;
            
-            if(nums[i] -nums[i-1]==d)
+            if(nums[i-1]+d==nums[i] )
             {
                 continue;
             }
