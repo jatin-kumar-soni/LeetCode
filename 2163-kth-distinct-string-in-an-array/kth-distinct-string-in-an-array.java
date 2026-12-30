@@ -1,8 +1,8 @@
 class Solution {
     public String kthDistinct(String[] arr, int k) {
        Map<String,Integer>map = new LinkedHashMap<>();
-        String ans="";
-        boolean check = true;
+       
+
         for(int i=0;i<arr.length;i++)
         {
             map.put(arr[i],map.getOrDefault(arr[i],0)+1);
