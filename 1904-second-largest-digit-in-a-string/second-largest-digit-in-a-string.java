@@ -15,8 +15,8 @@ class Solution {
       }
       catch(Exception e)
       {
-        ans=-1;
-      }
       return ans;
+      }
+      
     }
 }
